@@ -64,6 +64,8 @@ internal class AssertCapabilitiesTest
         DebugOutput = true;
         TO.Pass();
         CO eo = CO.NewArray(CO.NewArray(CO.NewObject("a", CO.NewObject("b", 222, "d", 111), "b", 20, "c", 30), 11, 22, 33), "a", "b", "c");
+        TO.Echo(eo, title: "eo");
+        CO.Echo(eo, maxCount: 2, title: "0");
         TO.Pass();
         TO.Echo(eo, maxCount: 2, hideKeys: ["b"], title: "1");
         eo.Trim(maxCount: 2, hideKeys: ["b"], maxDepth: 3);
