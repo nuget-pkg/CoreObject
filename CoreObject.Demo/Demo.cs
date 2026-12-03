@@ -1,7 +1,8 @@
 using System;
+using Core;
 using static Core.CoreObject;
 
-SetupConsoleEncoding();
+//SetupConsoleEncoding();
 
 DebugOutput = true;
 
@@ -11,3 +12,6 @@ Debug(new { args });
 //var answer = CoreObject.Add2(11, 22);
 var answer = 33;
 Debug(new { answer });
+
+var eo = CoreObject.FromJson("""{"A":0x11,"B":222}""");
+Debug(new { eo });
