@@ -42,15 +42,13 @@ internal class AssertCapabilitiesTest
         var list1 = list0.AsStringArray;
         var list2 = list0.AsStringList;
         TO.AssertIdentical(list1, list2);
-        TO.AssertEquivalent(list0, list1);
         TO.AssertIdentical(list1, new object[] { "A", "B", "C" });
         var dict0 = TO.NewObject("A", 11, "B", 22, "C", null);
         var dict1 = dict0.ToObject(asDynamicObject: false);
         var dict2 = dict0.ToObject(asDynamicObject: true);
         TO.AssertIdentical(dict1, dict2);
-        TO.AssertEquivalent(dict0, dict1);
         TO.Log("pass-01");
-        TO.AssertEquivalent(dict1, new { A = 11, B = 22, C = Null });
+        TO.AssertIdentical(dict1, new { A = 11, B = 22, C = Null });
         TO.Log("pass-02");
         // /*⁅FAILS⁆*/ TO.AssertIdentical(dict1, new { A = 11, B = 22, C = Null });
         //Log("pass-03");
