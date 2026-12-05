@@ -13,5 +13,5 @@ Debug(new { args });
 var answer = 33;
 Debug(new { answer });
 
-var eo = CoreObject.FromJson("""{"A":0x11,"B":222}""");
+var eo = CoreObject.FromJson("""{"A":111,"B":222}""");
 Debug(new { eo });

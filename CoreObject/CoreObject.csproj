@@ -4,7 +4,7 @@
 		<IsPackable>true</IsPackable>
 		<LangVersion>latest</LangVersion>
 		<TargetFrameworks>netstandard2.0;net462;net8.0</TargetFrameworks>
-		<Version>2026.1203.2232.25</Version>
+		<Version>2026.1205.1405.53</Version>
 		<Nullable>enable</Nullable>
 		<ImplicitUsings>disable</ImplicitUsings>
 		<Title>CoreObject Library</Title>
@@ -52,10 +52,10 @@
 		<PackageReference Include="System.Dynamic.Runtime" Version="4.3.0" />
 	</ItemGroup>
 	<ItemGroup>
-		<!--
 		<PackageReference Include="CoreParser" Version="2026.618.554.12" />
-		-->
+		<!--
 		<PackageReference Include="ParlotJsoncParser" Version="2026.1203.2141.23" />
+		-->
 		<PackageReference Include="PlainObjectInterface" Version="2026.122.1836.32" />
 	</ItemGroup>
 </Project>

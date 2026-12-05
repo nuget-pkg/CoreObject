@@ -67,8 +67,8 @@ public class CoreObject :
     IImportFromCommonJson
 {
     // ReSharper disable once MemberCanBePrivate.Global
-    //public static readonly IParseJson DefaultJsonParser = new Core.JsoncHandler(numberAsDecimal: true);
-    public static readonly IParseJson DefaultJsonParser = new Global.ParlotJsonHandler();
+    public static readonly IParseJson DefaultJsonParser = new Core.JsoncHandler(numberAsDecimal: true);
+    //public static readonly IParseJson DefaultJsonParser = new Global.ParlotJsonHandler();
     public static IParseJson? JsonParser /*= null*/;
     // ReSharper disable once MemberCanBePrivate.Global
     public static bool DebugOutput /*= false*/;

@@ -14,7 +14,7 @@ public sealed class Test1
     [TestMethod]
     public void TestMethod1()
     {
-        CO co = CO.FromJson("""{"A":0x11,"B":222}""");
+        CO co = CO.FromJson("""{"A":111,"B":222}""");
         CO.Echo(co);
     }
 }
