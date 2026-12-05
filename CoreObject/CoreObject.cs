@@ -494,6 +494,10 @@ public class CoreObject :
             return new CoreObject(null);
         }
     }
+    public static CoreObject FromFile(string path, bool ignoreErrors = false)
+    {
+        return FromJson(File.ReadAllText(path), ignoreErrors);
+    }
     public dynamic? ToObject(bool asDynamicObject = false)
     {
         if (asDynamicObject) return ExportToDynamicObject();
