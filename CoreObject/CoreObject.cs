@@ -9,6 +9,7 @@ using System.Diagnostics;
 using System.Dynamic;
 using System.IO;
 using System.Linq;
+using System.Net;
 using System.Runtime.InteropServices;
 using System.Text;
 public enum CoreObjectType
@@ -533,6 +534,25 @@ public class CoreObject :
     public static CoreObject FromFile(string path, bool ignoreErrors = false)
     {
         return FromJson(File.ReadAllText(path), ignoreErrors);
+    }
+    public static CoreObject FromUrl(string url, bool ignoreErrors = false)
+    {
+        var json = Utf8StringFromUrl(url);
+        return FromJson(json, ignoreErrors);
+    }
+    public static string? Utf8StringFromUrl(string url)
+    {
+#pragma warning disable SYSLIB0014
+        var request = WebRequest.Create(url) as HttpWebRequest;
+#pragma warning restore SYSLIB0014
+        var response = (HttpWebResponse)request!.GetResponse();
+        //WebHeaderCollection header = response.Headers;
+        var respStream = response.GetResponseStream();
+        if (respStream == null) return null;
+        using (var reader = new StreamReader(respStream, Encoding.UTF8))
+        {
+            return reader.ReadToEnd();
+        }
     }
     public dynamic? ToObject(bool asDynamicObject = false)
     {
