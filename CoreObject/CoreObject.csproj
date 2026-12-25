@@ -4,7 +4,7 @@
 		<IsPackable>true</IsPackable>
 		<LangVersion>latest</LangVersion>
 		<TargetFrameworks>netstandard2.0;net462;net8.0</TargetFrameworks>
-		<Version>2026.1225.1946.22</Version>
+		<Version>2026.1225.2017.42</Version>
 		<Nullable>enable</Nullable>
 		<ImplicitUsings>disable</ImplicitUsings>
 		<Title>CoreObject Library</Title>
@@ -32,7 +32,7 @@
 		<DebugType>full</DebugType>
 	</PropertyGroup>
 	<PropertyGroup>
-		<DefineConstants>$(DefineConstants);USE_PARLOTx</DefineConstants>
+		<DefineConstants>$(DefineConstants);USE_PARLOT</DefineConstants>
 	</PropertyGroup>
 	<ItemGroup Condition="'$(TargetFramework.TrimEnd(`0123456789`))' == 'net'">
 		<Reference Include="Microsoft.CSharp" />
@@ -55,7 +55,7 @@
 		<PackageReference Include="System.Dynamic.Runtime" Version="4.3.0" />
 	</ItemGroup>
 	<ItemGroup>
-		<PackageReference Include="CoreParser" Version="2026.1225.1652.35" />
+		<PackageReference Include="CoreParser" Version="2026.1225.2007.32" />
 		<!--
 		<PackageReference Include="ParlotJsoncParser" Version="2026.1203.2141.23" />
 		-->
