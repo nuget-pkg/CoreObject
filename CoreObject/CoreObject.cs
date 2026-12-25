@@ -494,6 +494,39 @@ public class CoreObject :
             return new CoreObject(null);
         }
     }
+    public static List<CoreObject> FromJsonList(string? json, bool ignoreErrors = false)
+    {
+        if (json == null) return new List<CoreObject>();
+        if (json.StartsWith("#!"))
+        {
+            var lines = TextToLines(json);
+            lines = lines.Skip(1).ToArray();
+            json = string.Join("\n", lines);
+        }
+        List<CoreObject> result = new List<CoreObject>();
+        if (!ignoreErrors)
+        {
+            var seq = JsonParser!.ParseJsonSequence(json);
+            for(int i = 0; i < seq.Length; i++)
+            {
+                result.Add(new CoreObject(seq[i]));
+            }
+            return result;
+        }
+        try
+        {
+            var seq = JsonParser!.ParseJsonSequence(json);
+            for (int i = 0; i < seq.Length; i++)
+            {
+                result.Add(new CoreObject(seq[i]));
+            }
+            return result;
+        }
+        catch (Exception)
+        {
+            return new List<CoreObject>();
+        }
+    }
     public static CoreObject FromFile(string path, bool ignoreErrors = false)
     {
         return FromJson(File.ReadAllText(path), ignoreErrors);

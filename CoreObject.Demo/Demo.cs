@@ -15,3 +15,6 @@ Debug(new { answer });
 
 var eo = CoreObject.FromJson("""{"A":111,"B":222}""");
 Debug(new { eo });
+
+var list = CoreObject.FromJsonList("""{"A":111,"B":222}{"A":333,"B":444}""");
+Debug(new { list });
